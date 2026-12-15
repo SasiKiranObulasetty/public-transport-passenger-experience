@@ -1,0 +1,160 @@
+{
+  "stops": [
+    {"stop_id": "S01", "name": "Central Station", "zone": "Zone 1", "hub_flag": true},
+    {"stop_id": "S02", "name": "Market Square", "zone": "Zone 1", "hub_flag": true},
+    {"stop_id": "S03", "name": "Midtown Plaza", "zone": "Zone 1", "hub_flag": true},
+    {"stop_id": "S04", "name": "Riverside Terminal", "zone": "Zone 2", "hub_flag": true},
+    {"stop_id": "S05", "name": "University Gate", "zone": "Zone 2", "hub_flag": true},
+    {"stop_id": "S06", "name": "Tech Park", "zone": "Zone 2", "hub_flag": false},
+    {"stop_id": "S07", "name": "Harbor Point", "zone": "Zone 3", "hub_flag": false},
+    {"stop_id": "S08", "name": "Westgate Mall", "zone": "Zone 2", "hub_flag": false},
+    {"stop_id": "S09", "name": "Medical Center", "zone": "Zone 3", "hub_flag": true},
+    {"stop_id": "S10", "name": "Airport Terminal", "zone": "Zone 3", "hub_flag": false}
+  ],
+  "routes": [
+    {
+      "route_id": "M1",
+      "name": "Metro Blue Line",
+      "mode": "metro",
+      "color": "#2563eb",
+      "scheduled_headway_min": 6.0,
+      "vehicle_capacity": 240,
+      "stops": [
+        {"stop_id": "S01", "stop_order": 1, "segment_minutes_from_prev": 0.0},
+        {"stop_id": "S03", "stop_order": 2, "segment_minutes_from_prev": 6.0},
+        {"stop_id": "S05", "stop_order": 3, "segment_minutes_from_prev": 7.0},
+        {"stop_id": "S06", "stop_order": 4, "segment_minutes_from_prev": 5.0},
+        {"stop_id": "S10", "stop_order": 5, "segment_minutes_from_prev": 10.0}
+      ]
+    },
+    {
+      "route_id": "M2",
+      "name": "Metro Green Line",
+      "mode": "metro",
+      "color": "#16a34a",
+      "scheduled_headway_min": 8.0,
+      "vehicle_capacity": 220,
+      "stops": [
+        {"stop_id": "S02", "stop_order": 1, "segment_minutes_from_prev": 0.0},
+        {"stop_id": "S03", "stop_order": 2, "segment_minutes_from_prev": 4.0},
+        {"stop_id": "S04", "stop_order": 3, "segment_minutes_from_prev": 6.0},
+        {"stop_id": "S09", "stop_order": 4, "segment_minutes_from_prev": 8.0},
+        {"stop_id": "S07", "stop_order": 5, "segment_minutes_from_prev": 7.0}
+      ]
+    },
+    {
+      "route_id": "B12",
+      "name": "Express Bus B12",
+      "mode": "bus",
+      "color": "#ea580c",
+      "scheduled_headway_min": 12.0,
+      "vehicle_capacity": 65,
+      "stops": [
+        {"stop_id": "S01", "stop_order": 1, "segment_minutes_from_prev": 0.0},
+        {"stop_id": "S02", "stop_order": 2, "segment_minutes_from_prev": 5.0},
+        {"stop_id": "S04", "stop_order": 3, "segment_minutes_from_prev": 7.0},
+        {"stop_id": "S06", "stop_order": 4, "segment_minutes_from_prev": 8.0}
+      ]
+    },
+    {
+      "route_id": "B44",
+      "name": "Crosstown Bus B44",
+      "mode": "bus",
+      "color": "#9333ea",
+      "scheduled_headway_min": 15.0,
+      "vehicle_capacity": 60,
+      "stops": [
+        {"stop_id": "S08", "stop_order": 1, "segment_minutes_from_prev": 0.0},
+        {"stop_id": "S03", "stop_order": 2, "segment_minutes_from_prev": 6.0},
+        {"stop_id": "S05", "stop_order": 3, "segment_minutes_from_prev": 6.0},
+        {"stop_id": "S09", "stop_order": 4, "segment_minutes_from_prev": 8.0}
+      ]
+    },
+    {
+      "route_id": "R7",
+      "name": "Harbor Rapid Loop R7",
+      "mode": "bus",
+      "color": "#0891b2",
+      "scheduled_headway_min": 10.0,
+      "vehicle_capacity": 75,
+      "stops": [
+        {"stop_id": "S01", "stop_order": 1, "segment_minutes_from_prev": 0.0},
+        {"stop_id": "S02", "stop_order": 2, "segment_minutes_from_prev": 4.0},
+        {"stop_id": "S07", "stop_order": 3, "segment_minutes_from_prev": 11.0},
+        {"stop_id": "S10", "stop_order": 4, "segment_minutes_from_prev": 9.0}
+      ]
+    }
+  ],
+  "telemetry": [
+    {"route_id": "M1", "stop_id": "S01", "vehicle_id": "M1-101", "scheduled_time": "08:00", "delay_min": 0.5, "actual_headway_min": 6.2, "scheduled_headway_min": 6.0, "passenger_load": 140, "vehicle_capacity": 240, "recorded_at": "2026-12-14T08:01:00Z"},
+    {"route_id": "M1", "stop_id": "S03", "vehicle_id": "M1-101", "scheduled_time": "08:06", "delay_min": 1.2, "actual_headway_min": 6.5, "scheduled_headway_min": 6.0, "passenger_load": 175, "vehicle_capacity": 240, "recorded_at": "2026-12-14T08:07:00Z"},
+    {"route_id": "M1", "stop_id": "S05", "vehicle_id": "M1-101", "scheduled_time": "08:13", "delay_min": 1.8, "actual_headway_min": 6.8, "scheduled_headway_min": 6.0, "passenger_load": 152, "vehicle_capacity": 240, "recorded_at": "2026-12-14T08:15:00Z"},
+    {"route_id": "M1", "stop_id": "S06", "vehicle_id": "M1-102", "scheduled_time": "08:24", "delay_min": 2.4, "actual_headway_min": 7.1, "scheduled_headway_min": 6.0, "passenger_load": 130, "vehicle_capacity": 240, "recorded_at": "2026-12-14T08:26:00Z"},
+    {"route_id": "M1", "stop_id": "S10", "vehicle_id": "M1-102", "scheduled_time": "08:34", "delay_min": 3.5, "actual_headway_min": 7.6, "scheduled_headway_min": 6.0, "passenger_load": 96, "vehicle_capacity": 240, "recorded_at": "2026-12-14T08:38:00Z"},
+
+    {"route_id": "M2", "stop_id": "S02", "vehicle_id": "M2-201", "scheduled_time": "08:02", "delay_min": 0.2, "actual_headway_min": 8.1, "scheduled_headway_min": 8.0, "passenger_load": 82, "vehicle_capacity": 220, "recorded_at": "2026-12-14T08:02:00Z"},
+    {"route_id": "M2", "stop_id": "S03", "vehicle_id": "M2-201", "scheduled_time": "08:06", "delay_min": 0.8, "actual_headway_min": 8.3, "scheduled_headway_min": 8.0, "passenger_load": 95, "vehicle_capacity": 220, "recorded_at": "2026-12-14T08:07:00Z"},
+    {"route_id": "M2", "stop_id": "S04", "vehicle_id": "M2-201", "scheduled_time": "08:12", "delay_min": 1.1, "actual_headway_min": 8.5, "scheduled_headway_min": 8.0, "passenger_load": 88, "vehicle_capacity": 220, "recorded_at": "2026-12-14T08:13:00Z"},
+    {"route_id": "M2", "stop_id": "S09", "vehicle_id": "M2-202", "scheduled_time": "08:28", "delay_min": 1.5, "actual_headway_min": 8.8, "scheduled_headway_min": 8.0, "passenger_load": 76, "vehicle_capacity": 220, "recorded_at": "2026-12-14T08:30:00Z"},
+    {"route_id": "M2", "stop_id": "S07", "vehicle_id": "M2-202", "scheduled_time": "08:35", "delay_min": 2.0, "actual_headway_min": 9.0, "scheduled_headway_min": 8.0, "passenger_load": 64, "vehicle_capacity": 220, "recorded_at": "2026-12-14T08:37:00Z"},
+
+    {"route_id": "B12", "stop_id": "S01", "vehicle_id": "B12-11", "scheduled_time": "08:05", "delay_min": 4.2, "actual_headway_min": 16.5, "scheduled_headway_min": 12.0, "passenger_load": 52, "vehicle_capacity": 65, "recorded_at": "2026-12-14T08:09:00Z"},
+    {"route_id": "B12", "stop_id": "S02", "vehicle_id": "B12-11", "scheduled_time": "08:10", "delay_min": 6.5, "actual_headway_min": 18.2, "scheduled_headway_min": 12.0, "passenger_load": 61, "vehicle_capacity": 65, "recorded_at": "2026-12-14T08:17:00Z"},
+    {"route_id": "B12", "stop_id": "S04", "vehicle_id": "B12-11", "scheduled_time": "08:17", "delay_min": 8.0, "actual_headway_min": 19.4, "scheduled_headway_min": 12.0, "passenger_load": 63, "vehicle_capacity": 65, "recorded_at": "2026-12-14T08:25:00Z"},
+    {"route_id": "B12", "stop_id": "S06", "vehicle_id": "B12-12", "scheduled_time": "08:37", "delay_min": 7.3, "actual_headway_min": 17.8, "scheduled_headway_min": 12.0, "passenger_load": 59, "vehicle_capacity": 65, "recorded_at": "2026-12-14T08:44:00Z"},
+
+    {"route_id": "B44", "stop_id": "S08", "vehicle_id": "B44-04", "scheduled_time": "08:00", "delay_min": 1.5, "actual_headway_min": 15.8, "scheduled_headway_min": 15.0, "passenger_load": 26, "vehicle_capacity": 60, "recorded_at": "2026-12-14T08:02:00Z"},
+    {"route_id": "B44", "stop_id": "S03", "vehicle_id": "B44-04", "scheduled_time": "08:06", "delay_min": 2.8, "actual_headway_min": 16.5, "scheduled_headway_min": 15.0, "passenger_load": 38, "vehicle_capacity": 60, "recorded_at": "2026-12-14T08:09:00Z"},
+    {"route_id": "B44", "stop_id": "S05", "vehicle_id": "B44-04", "scheduled_time": "08:12", "delay_min": 4.1, "actual_headway_min": 18.0, "scheduled_headway_min": 15.0, "passenger_load": 47, "vehicle_capacity": 60, "recorded_at": "2026-12-14T08:16:00Z"},
+    {"route_id": "B44", "stop_id": "S09", "vehicle_id": "B44-05", "scheduled_time": "08:35", "delay_min": 2.2, "actual_headway_min": 16.1, "scheduled_headway_min": 15.0, "passenger_load": 31, "vehicle_capacity": 60, "recorded_at": "2026-12-14T08:37:00Z"},
+
+    {"route_id": "R7", "stop_id": "S01", "vehicle_id": "R7-301", "scheduled_time": "08:04", "delay_min": 0.9, "actual_headway_min": 10.4, "scheduled_headway_min": 10.0, "passenger_load": 30, "vehicle_capacity": 75, "recorded_at": "2026-12-14T08:05:00Z"},
+    {"route_id": "R7", "stop_id": "S02", "vehicle_id": "R7-301", "scheduled_time": "08:08", "delay_min": 1.6, "actual_headway_min": 10.8, "scheduled_headway_min": 10.0, "passenger_load": 36, "vehicle_capacity": 75, "recorded_at": "2026-12-14T08:10:00Z"},
+    {"route_id": "R7", "stop_id": "S07", "vehicle_id": "R7-301", "scheduled_time": "08:19", "delay_min": 2.9, "actual_headway_min": 11.9, "scheduled_headway_min": 10.0, "passenger_load": 44, "vehicle_capacity": 75, "recorded_at": "2026-12-14T08:22:00Z"},
+    {"route_id": "R7", "stop_id": "S10", "vehicle_id": "R7-302", "scheduled_time": "08:38", "delay_min": 3.4, "actual_headway_min": 12.6, "scheduled_headway_min": 10.0, "passenger_load": 33, "vehicle_capacity": 75, "recorded_at": "2026-12-14T08:41:00Z"}
+  ],
+  "feedback": [
+    {
+      "route_id": "B12",
+      "rating": 2,
+      "tags": ["crowding", "delay", "missed_transfer"],
+      "comment": "Bus arrived 8 minutes late at Market Square and was completely packed; missed my Tech Park standup.",
+      "created_at": "2026-12-14T08:28:00Z"
+    },
+    {
+      "route_id": "B12",
+      "rating": 1,
+      "tags": ["crowding", "ac_ventilation"],
+      "comment": "Standing room only past Riverside Terminal with poor ventilation during morning peak.",
+      "created_at": "2026-12-14T08:35:00Z"
+    },
+    {
+      "route_id": "M1",
+      "rating": 4,
+      "tags": ["crowding"],
+      "comment": "Trains run reliably on time, though Midtown Plaza to University Gate gets busy.",
+      "created_at": "2026-12-14T08:18:00Z"
+    },
+    {
+      "route_id": "M2",
+      "rating": 5,
+      "tags": ["info_accuracy", "cleanliness"],
+      "comment": "Very punctual and plenty of seats available toward Medical Center.",
+      "created_at": "2026-12-14T08:32:00Z"
+    },
+    {
+      "route_id": "B44",
+      "rating": 3,
+      "tags": ["delay", "info_accuracy"],
+      "comment": "Crosstown spacing drifted near University Gate; live delay board helped set expectations.",
+      "created_at": "2026-12-14T08:20:00Z"
+    },
+    {
+      "route_id": "R7",
+      "rating": 4,
+      "tags": ["accessibility", "cleanliness"],
+      "comment": "Smooth boarding at Central Station with luggage space toward Airport Terminal.",
+      "created_at": "2026-12-14T08:42:00Z"
+    }
+  ]
+}

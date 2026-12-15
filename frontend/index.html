@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetroPulse | Public Transport Passenger Experience Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">MP</div>
+        <div>
+          <h1>MetroPulse Passenger Experience</h1>
+          <p class="subtitle">Live ETA Delays, Crowding Intelligence &amp; Multi-Criteria Transfer Routing</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="health-pill" class="health-pill health-loading">Checking system...</span>
+        <button id="refresh-all-btn" class="btn btn-secondary" type="button">Refresh Live Data</button>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Primary Workspace Sections">
+      <button class="nav-tab active" data-tab="finder" type="button">Live Route &amp; Crowding Finder</button>
+      <button class="nav-tab" data-tab="kpis" type="button">Reliability KPI Scorecard</button>
+      <button class="nav-tab" data-tab="feedback" type="button">Passenger Feedback Portal</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE ROUTE & CROWDING FINDER -->
+    <section id="tab-finder" class="tab-panel active">
+      <div class="grid-two-col">
+        <!-- Route Recommender Card -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Multi-Criteria Journey Recommender</h2>
+              <p class="muted">Compare direct rides vs. 1-transfer alternatives using real-time delays &amp; vehicle load.</p>
+            </div>
+          </div>
+
+          <form id="recommender-form" class="recommender-controls">
+            <div class="stop-selectors">
+              <div class="field">
+                <label for="origin-select">Origin Stop</label>
+                <select id="origin-select" required></select>
+              </div>
+              <button id="swap-stops-btn" class="btn btn-icon" type="button" title="Swap origin and destination" aria-label="Swap origin and destination">&#8644;</button>
+              <div class="field">
+                <label for="destination-select">Destination Stop</label>
+                <select id="destination-select" required></select>
+              </div>
+            </div>
+
+            <div class="pref-row">
+              <div class="pref-group" role="radiogroup" aria-label="Routing Preference">
+                <button type="button" class="pref-btn active" data-pref="balanced">Balanced</button>
+                <button type="button" class="pref-btn" data-pref="fastest">Fastest ETA</button>
+                <button type="button" class="pref-btn" data-pref="least_crowded">Least Crowded</button>
+              </div>
+              <button type="submit" class="btn btn-primary">Find Best Routes</button>
+            </div>
+          </form>
+
+          <div id="recommender-error" class="alert alert-error hidden"></div>
+          <div id="recommendations-list" class="recommendations-list">
+            <p class="muted">Select origin and destination stops to compare itineraries.</p>
+          </div>
+        </article>
+
+        <!-- Route Telemetry & Live Ingestion Card -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Corridor &amp; Stop Telemetry</h2>
+              <p class="muted">Inspect stop-level delay offsets, headway spacing, and crowding thresholds.</p>
+            </div>
+            <div class="field inline-field">
+              <label for="telemetry-route-select" class="sr-only">Select Route</label>
+              <select id="telemetry-route-select"></select>
+            </div>
+          </div>
+
+          <div id="route-telemetry-meta" class="telemetry-meta-strip"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Stop</th>
+                  <th>Delay</th>
+                  <th>ETA Offset</th>
+                  <th>Headway</th>
+                  <th>Crowding</th>
+                </tr>
+              </thead>
+              <tbody id="telemetry-stops-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="telemetry-ingest-box">
+            <summary>Simulate / Ingest Live Stop Telemetry Observation</summary>
+            <form id="telemetry-ingest-form" class="ingest-form">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="ingest-route">Route</label>
+                  <select id="ingest-route" required></select>
+                </div>
+                <div class="field">
+                  <label for="ingest-stop">Stop</label>
+                  <select id="ingest-stop" required></select>
+                </div>
+                <div class="field">
+                  <label for="ingest-vehicle">Vehicle ID</label>
+                  <input id="ingest-vehicle" type="text" value="B12-99" required minlength="2" maxlength="32" />
+                </div>
+                <div class="field">
+                  <label for="ingest-sched-time">Scheduled (HH:MM)</label>
+                  <input id="ingest-sched-time" type="text" value="09:15" pattern="\d{2}:\d{2}" required />
+                </div>
+                <div class="field">
+                  <label for="ingest-delay">Delay (min)</label>
+                  <input id="ingest-delay" type="number" step="0.1" value="6.5" min="-15" max="180" required />
+                </div>
+                <div class="field">
+                  <label for="ingest-actual-hw">Actual Headway (min)</label>
+                  <input id="ingest-actual-hw" type="number" step="0.1" value="18.0" min="0.5" max="180" required />
+                </div>
+                <div class="field">
+                  <label for="ingest-sched-hw">Sched. Headway (min)</label>
+                  <input id="ingest-sched-hw" type="number" step="0.1" value="12.0" min="0.5" max="180" required />
+                </div>
+                <div class="field">
+                  <label for="ingest-load">Passenger Load</label>
+                  <input id="ingest-load" type="number" value="58" min="0" max="1000" required />
+                </div>
+                <div class="field">
+                  <label for="ingest-capacity">Vehicle Capacity</label>
+                  <input id="ingest-capacity" type="number" value="65" min="1" max="1000" required />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Record Telemetry Event</button>
+                <span id="ingest-status" class="status-msg"></span>
+              </div>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: RELIABILITY KPI SCORECARD -->
+    <section id="tab-kpis" class="tab-panel">
+      <div class="scorecard-toolbar card">
+        <div>
+          <h2>Reliability &amp; Comfort KPI Scorecard</h2>
+          <p class="muted">HEART &amp; North-Star operational analytics computed with pandas from scheduled-vs-actual telemetry.</p>
+        </div>
+        <div class="toolbar-filters">
+          <div class="field inline-field">
+            <label for="kpi-mode-filter">Mode</label>
+            <select id="kpi-mode-filter">
+              <option value="">All Modes</option>
+              <option value="metro">Metro</option>
+              <option value="bus">Bus</option>
+            </select>
+          </div>
+          <div class="field inline-field">
+            <label for="kpi-route-filter">Route</label>
+            <select id="kpi-route-filter">
+              <option value="">All Routes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-cards-grid" id="kpi-summary-cards"></div>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>Per-Route Performance Breakdown</h3>
+          <span class="muted">OTP window: -1.0 to +3.0 min | Crowding thresholds: Low &lt;45%, Moderate &lt;75%, High &lt;95%, Severe &ge;95%</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Mode</th>
+                <th>Observations</th>
+                <th>OTP %</th>
+                <th>Mean Delay</th>
+                <th>Headway Irregularity</th>
+                <th>Crowding Index</th>
+                <th>North-Star Comfort-OTP</th>
+              </tr>
+            </thead>
+            <tbody id="kpi-routes-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: PASSENGER FEEDBACK PORTAL -->
+    <section id="tab-feedback" class="tab-panel">
+      <div class="grid-two-col">
+        <!-- Submit Feedback Form -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Submit Passenger Feedback</h2>
+              <p class="muted">Report corridor crowding, delays, or transfer bottlenecks to close the rider feedback loop.</p>
+            </div>
+          </div>
+          <form id="feedback-form" class="feedback-form">
+            <div class="field">
+              <label for="feedback-route">Transit Route</label>
+              <select id="feedback-route" required></select>
+            </div>
+
+            <div class="field">
+              <label>Trip Experience Rating</label>
+              <div id="rating-stars" class="rating-stars" role="radiogroup" aria-label="Rating 1 to 5">
+                <button type="button" class="star-btn" data-rating="1">1 &#9733;</button>
+                <button type="button" class="star-btn" data-rating="2">2 &#9733;</button>
+                <button type="button" class="star-btn active" data-rating="3">3 &#9733;</button>
+                <button type="button" class="star-btn" data-rating="4">4 &#9733;</button>
+                <button type="button" class="star-btn" data-rating="5">5 &#9733;</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Pain-Point Tags (Select 1-5)</label>
+              <div id="feedback-tags-picker" class="tag-picker"></div>
+            </div>
+
+            <div class="field">
+              <label for="feedback-comment">Comment</label>
+              <textarea id="feedback-comment" rows="3" minlength="3" maxlength="500" placeholder="Describe arrival reliability, crowding level, or transfer experience..." required></textarea>
+            </div>
+
+            <div id="feedback-form-msg" class="alert hidden"></div>
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          </form>
+        </article>
+
+        <!-- Pain-Point Tag Aggregations & Recent Stream -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Pain-Point Tag Aggregation</h2>
+              <p id="feedback-kpi-summary" class="muted">Loading rider sentiment...</p>
+            </div>
+            <div class="toolbar-filters">
+              <select id="feedback-filter-route" aria-label="Filter feedback by route">
+                <option value="">All Routes</option>
+              </select>
+              <select id="feedback-filter-tag" aria-label="Filter feedback by tag">
+                <option value="">All Tags</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tag-aggregations-list" class="tag-agg-list"></div>
+
+          <h3 class="section-subhead">Recent Commuter Reports</h3>
+          <div id="feedback-stream" class="feedback-stream"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

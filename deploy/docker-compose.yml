@@ -1,0 +1,16 @@
+services:
+  passenger-experience:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/app/data/transit.db
+      - PORT=8000
+    volumes:
+      - transit_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  transit_data:
